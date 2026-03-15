@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vela's Writing Agency | Professional Writing Services</title>
+    <meta name="description" content="Professional writing services by Vela's Writing Agency. Expert content creation, copywriting, academic research writing, and editing services tailored to your needs.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Cormorant Garamond', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'vela': {
+                            50: '#f8f6f4', 100: '#efebe6', 200: '#ddd5cc',
+                            300: '#c4b8aa', 400: '#a89684', 500: '#8b7a68',
+                            600: '#6d5f52', 700: '#52463d', 800: '#3d3430',
+                            900: '#2a2422', 950: '#1a1614',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-image: radial-gradient(#8b7a68 1px, transparent 1px);
+            background-size: 40px 40px; opacity: 0.1;
+        }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .fade-in-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+        .service-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(43, 36, 34, 0.15);
+        }
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute;
+            width: 0; height: 2px; bottom: -4px; left: 0;
+            background-color: #8b7a68; transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        #mobile-menu {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            max-height: 0; opacity: 0; overflow: hidden;
+        }
+        #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+        /* Contact form styles */
+        .form-input {
+            width: 100%; padding: 0.75rem 1rem;
+            border: 1.5px solid #ddd5cc; border-radius: 0.75rem;
+            background: #f8f6f4; color: #3d3430;
+            font-family: 'Inter', sans-serif; font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .form-input:focus {
+            border-color: #8b7a68;
+            box-shadow: 0 0 0 3px rgba(139, 122, 104, 0.15);
+        }
+        .form-input::placeholder { color: #a89684; }
+
+        /* Testimonial slider */
+        .testimonial-track {
+            display: flex; transition: transform 0.5s ease;
+        }
+        .testimonial-slide { min-width: 100%; }
+    </style>
+</head>
+<body class="font-sans text-vela-800 bg-vela-50 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md border-b border-vela-200 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="pen-tool" class="w-8 h-8 text-vela-600"></i>
+                    <span class="font-serif text-2xl font-semibold text-vela-900">Vela's Writing Agency</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="nav-link text-vela-700 hover:text-vela-900 font-medium transition-colors">Services</a>
+                    <a href="#about" class="nav-link text-vela-700 hover:text-vela-900 font-medium transition-colors">About</a>
+                    <a href="#process" class="nav-link text-vela-700 hover:text-vela-900 font-medium transition-colors">Process</a>
+                    <a href="#contact" class="bg-vela-800 text-white px-6 py-3 rounded-full font-medium hover:bg-vela-900 transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Get in Touch
+                    </a>
+                </div>
+                <button class="md:hidden text-vela-800 p-2" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    <i data-lucide="menu" class="w-6 h-6" id="menu-icon-open"></i>
+                    <i data-lucide="x" class="w-6 h-6 hidden" id="menu-icon-close"></i>
+                </button>
+            </div>
+        </div>
+        <div class="md:hidden bg-white border-t border-vela-200" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#services" class="block px-3 py-2 text-vela-700 hover:text-vela-900 hover:bg-vela-50 rounded-md" onclick="closeMobileMenu()">Services</a>
+                <a href="#about" class="block px-3 py-2 text-vela-700 hover:text-vela-900 hover:bg-vela-50 rounded-md" onclick="closeMobileMenu()">About</a>
+                <a href="#process" class="block px-3 py-2 text-vela-700 hover:text-vela-900 hover:bg-vela-50 rounded-md" onclick="closeMobileMenu()">Process</a>
+                <a href="#contact" class="block px-3 py-2 text-vela-600 font-medium hover:bg-vela-50 rounded-md" onclick="closeMobileMenu()">Contact Us</a>
+                <a href="https://wa.me/2348086648487?text=Hello%2C%20I%20am%20interested%20in%20your%20writing%20services." target="_blank" class="block px-3 py-2 text-green-700 font-medium hover:bg-vela-50 rounded-md" onclick="closeMobileMenu()">
+                    WhatsApp: +234 808 664 8487
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 hero-pattern"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-vela-200 rounded-full blur-3xl opacity-30 float-animation"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-vela-300 rounded-full blur-3xl opacity-20 float-animation" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-up">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-vela-100 text-vela-800 text-sm font-medium mb-6 border border-vela-200">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                        Available for new projects
+                    </div>
+                    <h1 class="font-serif text-5xl lg:text-7xl font-bold text-vela-900 leading-tight mb-6">
+                        Words that <span class="italic text-vela-600">connect</span> and convert
+                    </h1>
+                    <p class="text-xl text-vela-700 mb-8 leading-relaxed max-w-lg">
+                        Professional writing services tailored to elevate your brand and academic work. From compelling copy to thoroughly researched academic content, I help you communicate with clarity and impact.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 bg-vela-800 text-white rounded-full font-semibold hover:bg-vela-900 transition-all transform hover:scale-105 shadow-lg hover:shadow-2xl text-lg">
+                            Start Your Project
+                            <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                        </a>
+                        <a href="#services" class="inline-flex items-center justify-center px-8 py-4 border-2 border-vela-800 text-vela-800 rounded-full font-semibold hover:bg-vela-800 hover:text-white transition-all text-lg">
+                            View Services
+                        </a>
+                    </div>
+                    <div class="mt-12 flex flex-wrap items-center gap-6 text-vela-600">
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 mr-2 text-green-600"></i>
+                            <span class="text-sm font-medium">Fast Turnaround</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 mr-2 text-green-600"></i>
+                            <span class="text-sm font-medium">Research-Backed</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 mr-2 text-green-600"></i>
+                            <span class="text-sm font-medium">100% Original</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial Slider -->
+                <div class="relative fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="overflow-hidden rounded-2xl">
+                        <div class="testimonial-track" id="testimonialTrack">
+
+                            <!-- Slide 1: Eric Udoworen -->
+                            <div class="testimonial-slide">
+                                <div class="relative bg-white p-8 rounded-2xl shadow-2xl border border-vela-100 transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                                    <div class="absolute -top-4 -right-4 bg-vela-800 text-white p-4 rounded-full shadow-lg">
+                                        <i data-lucide="quote" class="w-6 h-6"></i>
+                                    </div>
+                                    <div class="font-serif text-lg text-vela-800 leading-relaxed">
+                                        <p class="mb-4">"I was genuinely worried about my final year project — the research, the structure, everything felt overwhelming. Vela stepped in and completely transformed it. The depth of historical analysis and the clarity of writing impressed my supervisor beyond what I expected. I could not have asked for better support."</p>
+                                        <div class="flex items-center mt-6 pt-6 border-t border-vela-100">
+                                            <div class="w-12 h-12 bg-vela-200 rounded-full flex items-center justify-center text-vela-700 font-bold text-lg">EU</div>
+                                            <div class="ml-4">
+                                                <div class="font-sans font-semibold text-vela-900">Eric Udoworen</div>
+                                                <div class="font-sans text-sm text-vela-600">Graduate Student, History</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2: Uchenna Ukpabi -->
+                            <div class="testimonial-slide">
+                                <div class="relative bg-white p-8 rounded-2xl shadow-2xl border border-vela-100 transform -rotate-1 hover:rotate-0 transition-transform duration-500">
+                                    <div class="absolute -top-4 -right-4 bg-vela-800 text-white p-4 rounded-full shadow-lg">
+                                        <i data-lucide="quote" class="w-6 h-6"></i>
+                                    </div>
+                                    <div class="font-serif text-lg text-vela-800 leading-relaxed">
+                                        <p class="mb-4">"I needed a well-structured seminar paper on short notice and Vela delivered beyond my expectations. The writing was sharp, the arguments were coherent, and the presentation was flawless. As an engineering student, I did not expect such seamless support on an academic paper — but Vela made it look effortless."</p>
+                                        <div class="flex items-center mt-6 pt-6 border-t border-vela-100">
+                                            <div class="w-12 h-12 bg-vela-200 rounded-full flex items-center justify-center text-vela-700 font-bold text-lg">UU</div>
+                                            <div class="ml-4">
+                                                <div class="font-sans font-semibold text-vela-900">Uchenna Ukpabi</div>
+                                                <div class="font-sans text-sm text-vela-600">Graduate Student, Mechanical Engineering</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Slider controls -->
+                    <div class="flex items-center justify-center gap-4 mt-6">
+                        <button onclick="prevTestimonial()" class="w-10 h-10 rounded-full bg-vela-100 hover:bg-vela-200 flex items-center justify-center transition-colors" aria-label="Previous">
+                            <i data-lucide="chevron-left" class="w-5 h-5 text-vela-700"></i>
+                        </button>
+                        <div class="flex gap-2">
+                            <span class="testimonial-dot w-2.5 h-2.5 rounded-full bg-vela-800 cursor-pointer" onclick="goToTestimonial(0)"></span>
+                            <span class="testimonial-dot w-2.5 h-2.5 rounded-full bg-vela-300 cursor-pointer" onclick="goToTestimonial(1)"></span>
+                        </div>
+                        <button onclick="nextTestimonial()" class="w-10 h-10 rounded-full bg-vela-100 hover:bg-vela-200 flex items-center justify-center transition-colors" aria-label="Next">
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-vela-700"></i>
+                        </button>
+                    </div>
+
+                    <div class="absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-vela-200 rounded-2xl rotate-6 opacity-50"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-vela-900 mb-4">Services crafted for excellence</h2>
+                <p class="text-lg text-vela-600">Comprehensive writing solutions designed to meet your specific academic, professional, and creative objectives.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="service-card bg-vela-50 p-8 rounded-2xl border border-vela-100 fade-in-up">
+                    <div class="w-14 h-14 bg-vela-800 rounded-xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="file-text" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-vela-900 mb-3">Content Writing</h3>
+                    <p class="text-vela-600 mb-6 leading-relaxed">Blog posts, articles, and web content that engage readers and establish your authority in your industry.</p>
+                    <ul class="space-y-2 text-sm text-vela-700">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>SEO-optimized articles</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Industry research included</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Editorial calendar planning</li>
+                    </ul>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card bg-vela-50 p-8 rounded-2xl border border-vela-100 fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-vela-800 rounded-xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="megaphone" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-vela-900 mb-3">Copywriting</h3>
+                    <p class="text-vela-600 mb-6 leading-relaxed">Persuasive copy that converts visitors into customers across all your marketing channels.</p>
+                    <ul class="space-y-2 text-sm text-vela-700">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Sales pages & landing pages</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Email sequences</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Ad copy & social media</li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card bg-vela-50 p-8 rounded-2xl border border-vela-100 fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-vela-800 rounded-xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="edit-3" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-vela-900 mb-3">Editing & Proofreading</h3>
+                    <p class="text-vela-600 mb-6 leading-relaxed">Polish your existing content to perfection with professional editing and proofreading services.</p>
+                    <ul class="space-y-2 text-sm text-vela-700">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Developmental editing</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Line editing & copyediting</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Final proofreading</li>
+                    </ul>
+                </div>
+                <!-- Card 4 -->
+                <div class="service-card bg-vela-50 p-8 rounded-2xl border border-vela-100 fade-in-up">
+                    <div class="w-14 h-14 bg-vela-800 rounded-xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="clipboard-list" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-vela-900 mb-3">Term Papers & Assignments</h3>
+                    <p class="text-vela-600 mb-6 leading-relaxed">Well-structured, thoroughly researched academic submissions that meet institutional standards and impress assessors.</p>
+                    <ul class="space-y-2 text-sm text-vela-700">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Term papers & coursework</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Seminar papers</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Assignment writing & formatting</li>
+                    </ul>
+                </div>
+                <!-- Card 5 -->
+                <div class="service-card bg-vela-50 p-8 rounded-2xl border border-vela-100 fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-vela-800 rounded-xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="book-open" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-vela-900 mb-3">Ghostwriting</h3>
+                    <p class="text-vela-600 mb-6 leading-relaxed">Thought leadership content published under your name to build your personal or brand authority.</p>
+                    <ul class="space-y-2 text-sm text-vela-700">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>LinkedIn articles</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Executive speeches</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>E-books & guides</li>
+                    </ul>
+                </div>
+                <!-- Card 6 -->
+                <div class="service-card bg-vela-50 p-8 rounded-2xl border border-vela-100 fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-vela-800 rounded-xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="library" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-vela-900 mb-3">Research Writing</h3>
+                    <p class="text-vela-600 mb-6 leading-relaxed">In-depth academic writing for projects, theses, and seminars across humanities and science disciplines — rigorous, well-cited, and scholar-ready.</p>
+                    <ul class="space-y-2 text-sm text-vela-700">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Final year & postgraduate projects</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Thesis & dissertation writing</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-vela-600 flex-shrink-0"></i>Seminar papers (humanities & sciences)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center fade-in-up">
+                <a href="#contact" class="inline-flex items-center px-8 py-4 bg-vela-800 text-white rounded-full font-semibold hover:bg-vela-900 transition-all transform hover:scale-105 shadow-lg">
+                    Discuss Your Project
+                    <i data-lucide="mail" class="ml-2 w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-vela-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-vela-800 rounded-2xl transform rotate-3 opacity-10"></div>
+                        <div class="relative bg-white p-8 rounded-2xl shadow-xl border border-vela-200">
+                            <div class="grid grid-cols-2 gap-6 text-center">
+                                <div class="p-4 bg-vela-50 rounded-xl">
+                                    <div class="font-serif text-4xl font-bold text-vela-800 mb-1">100+</div>
+                                    <div class="text-sm text-vela-600 font-medium">Projects Completed</div>
+                                </div>
+                                <div class="p-4 bg-vela-50 rounded-xl">
+                                    <div class="font-serif text-4xl font-bold text-vela-800 mb-1">5+</div>
+                                    <div class="text-sm text-vela-600 font-medium">Years Experience</div>
+                                </div>
+                                <div class="p-4 bg-vela-50 rounded-xl">
+                                    <div class="font-serif text-4xl font-bold text-vela-800 mb-1">50+</div>
+                                    <div class="text-sm text-vela-600 font-medium">Happy Clients</div>
+                                </div>
+                                <div class="p-4 bg-vela-50 rounded-xl">
+                                    <div class="font-serif text-4xl font-bold text-vela-800 mb-1">100%</div>
+                                    <div class="text-sm text-vela-600 font-medium">Satisfaction Rate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up">
+                    <h2 class="font-serif text-4xl lg:text-5xl font-bold text-vela-900 mb-6">Why choose Vela's Writing Agency?</h2>
+                    <div class="space-y-6 text-vela-700 text-lg leading-relaxed">
+                        <p>Great writing begins with great thinking — and that is precisely what I bring to every project. Grounded in a rich academic formation in History and International Studies, I approach every piece of writing as both a craft and an intellectual exercise, weaving evidence, argument, and clarity into content that truly resonates.</p>
+                        <p>Whether you need a compelling academic paper, a meticulously researched thesis, a thought-provoking seminar presentation, or polished professional copy, I bring the same rigour and passion to everything I write. My deep understanding of historical context, global affairs, and the human story means your content will always go far beyond the surface.</p>
+                        <p>I work closely with every client — listening carefully, asking the right questions, and delivering writing that feels personal, purposeful, and professionally outstanding. Your success is not just my goal; it is my standard.</p>
+                    </div>
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="flex -space-x-2">
+                            <div class="w-10 h-10 rounded-full bg-vela-300 border-2 border-white flex items-center justify-center text-xs font-bold text-vela-800">A</div>
+                            <div class="w-10 h-10 rounded-full bg-vela-400 border-2 border-white flex items-center justify-center text-xs font-bold text-vela-800">B</div>
+                            <div class="w-10 h-10 rounded-full bg-vela-500 border-2 border-white flex items-center justify-center text-xs font-bold text-white">C</div>
+                        </div>
+                        <p class="text-sm text-vela-600 font-medium">Trusted by students and businesses alike</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold text-vela-900 mb-4">How we work together</h2>
+                <p class="text-lg text-vela-600">A streamlined process designed to deliver exceptional results with minimal friction.</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="relative fade-in-up">
+                    <div class="w-16 h-16 bg-vela-800 text-white rounded-full flex items-center justify-center text-2xl font-serif font-bold mb-6 relative z-10">1</div>
+                    <div class="hidden md:block absolute top-8 left-16 w-full h-0.5 bg-vela-200"></div>
+                    <h3 class="font-serif text-xl font-bold text-vela-900 mb-3">Discovery</h3>
+                    <p class="text-vela-600">We discuss your goals, audience, and requirements to ensure alignment from the very start.</p>
+                </div>
+                <div class="relative fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-vela-800 text-white rounded-full flex items-center justify-center text-2xl font-serif font-bold mb-6 relative z-10">2</div>
+                    <div class="hidden md:block absolute top-8 left-16 w-full h-0.5 bg-vela-200"></div>
+                    <h3 class="font-serif text-xl font-bold text-vela-900 mb-3">Strategy</h3>
+                    <p class="text-vela-600">I develop a content outline or research plan for your approval before writing begins.</p>
+                </div>
+                <div class="relative fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-vela-800 text-white rounded-full flex items-center justify-center text-2xl font-serif font-bold mb-6 relative z-10">3</div>
+                    <div class="hidden md:block absolute top-8 left-16 w-full h-0.5 bg-vela-200"></div>
+                    <h3 class="font-serif text-xl font-bold text-vela-900 mb-3">Creation</h3>
+                    <p class="text-vela-600">I craft your content with meticulous research, attention to detail, and your specific requirements.</p>
+                </div>
+                <div class="relative fade-in-up" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-vela-800 text-white rounded-full flex items-center justify-center text-2xl font-serif font-bold mb-6 relative z-10">4</div>
+                    <h3 class="font-serif text-xl font-bold text-vela-900 mb-3">Refinement</h3>
+                    <p class="text-vela-600">Two rounds of revisions ensure the final product perfectly matches your vision and expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-vela-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.4%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="font-serif text-4xl lg:text-5xl font-bold mb-4">Ready to elevate your content?</h2>
+                <p class="text-xl text-vela-200 max-w-2xl mx-auto">
+                    Fill in the form below and I will get back to you within 24 hours. You can also reach me directly on WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-10 items-start">
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-3 fade-in-up">
+                    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                        <!-- SUCCESS MESSAGE (hidden by default) -->
+                        <div id="formSuccess" class="hidden text-center py-8">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="check-circle" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-vela-900 mb-2">Message Sent!</h3>
+                            <p class="text-vela-600">Thank you for reaching out. I will respond within 24 hours.</p>
+                        </div>
+
+                        <!-- FORM -->
+                        <form id="contactForm" onsubmit="handleSubmit(event)">
+                            <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-vela-700 mb-1.5">Your Name <span class="text-red-400">*</span></label>
+                                    <input type="text" name="name" required placeholder="e.g. Chidi Okafor" class="form-input">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-vela-700 mb-1.5">Your Email <span class="text-red-400">*</span></label>
+                                    <input type="email" name="email" required placeholder="you@example.com" class="form-input">
+                                </div>
+                            </div>
+                            <div class="mb-5">
+                                <label class="block text-sm font-medium text-vela-700 mb-1.5">Service Needed <span class="text-red-400">*</span></label>
+                                <select name="service" required class="form-input">
+                                    <option value="" disabled selected>Select a service...</option>
+                                    <option>Content Writing</option>
+                                    <option>Copywriting</option>
+                                    <option>Editing & Proofreading</option>
+                                    <option>Term Papers & Assignments</option>
+                                    <option>Ghostwriting</option>
+                                    <option>Research Writing</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-5">
+                                <label class="block text-sm font-medium text-vela-700 mb-1.5">Project Details <span class="text-red-400">*</span></label>
+                                <textarea name="message" required rows="4" placeholder="Describe your project, topic, word count, deadline, and any other details..." class="form-input resize-none"></textarea>
+                            </div>
+                            <button type="submit" id="submitBtn" class="w-full py-4 bg-vela-800 text-white rounded-xl font-semibold hover:bg-vela-900 transition-all transform hover:scale-[1.02] shadow-lg text-lg flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Send Message
+                            </button>
+                            <p id="formNote" class="text-center text-xs text-vela-400 mt-3">Your message goes directly to velajr463@gmail.com</p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Side contact info -->
+                <div class="lg:col-span-2 fade-in-up space-y-6" style="transition-delay: 0.15s;">
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-vela-700 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Email</h4>
+                                <p class="text-vela-300 text-sm">velajr463@gmail.com</p>
+                                <p class="text-vela-400 text-xs mt-1">Response within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">WhatsApp</h4>
+                                <a href="https://wa.me/2348086648487?text=Hello%2C%20I%20am%20interested%20in%20your%20writing%20services." target="_blank" class="text-green-300 hover:text-green-200 text-sm transition-colors">+234 808 664 8487</a>
+                                <p class="text-vela-400 text-xs mt-1">Tap to start a chat</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-vela-700 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">Working Hours</h4>
+                                <p class="text-vela-300 text-sm">Mon – Fri: 9AM – 6PM WAT</p>
+                                <p class="text-vela-400 text-xs mt-1">Weekend inquiries welcome</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-vela-950 text-vela-300 py-12 border-t border-vela-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="pen-tool" class="w-6 h-6 text-vela-400"></i>
+                        <span class="font-serif text-xl font-semibold text-white">Vela's Writing Agency</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">Professional writing services that help students and businesses communicate with clarity, creativity, and lasting impact.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#process" class="hover:text-white transition-colors">Process</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2 text-vela-400 flex-shrink-0"></i>
+                            <span>velajr463@gmail.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            <a href="https://wa.me/2348086648487" target="_blank" class="hover:text-white transition-colors">+234 808 664 8487</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="clock" class="w-4 h-4 mr-2 text-vela-400 flex-shrink-0"></i>
+                            <span>Mon – Fri: 9AM – 6PM WAT</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-vela-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-vela-400">&copy; 2025 Vela's Writing Agency. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-vela-400 hover:text-white transition-colors" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-vela-400 hover:text-white transition-colors" aria-label="Twitter"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // ── Mobile menu ──
+        let mobileMenuOpen = false;
+        function toggleMobileMenu() {
+            mobileMenuOpen = !mobileMenuOpen;
+            document.getElementById('mobile-menu').classList.toggle('open', mobileMenuOpen);
+            document.getElementById('menu-icon-open').classList.toggle('hidden', mobileMenuOpen);
+            document.getElementById('menu-icon-close').classList.toggle('hidden', !mobileMenuOpen);
+        }
+        function closeMobileMenu() {
+            mobileMenuOpen = false;
+            document.getElementById('mobile-menu').classList.remove('open');
+            document.getElementById('menu-icon-open').classList.remove('hidden');
+            document.getElementById('menu-icon-close').classList.add('hidden');
+        }
+
+        // ── Scroll animations ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // ── Navbar shadow ──
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('shadow-md', window.pageYOffset > 100);
+        });
+
+        // ── Smooth scroll ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); closeMobileMenu(); }
+            });
+        });
+
+        // ── Testimonial slider ──
+        let currentSlide = 0;
+        const totalSlides = 2;
+        function updateSlider() {
+            document.getElementById('testimonialTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+                dot.style.backgroundColor = i === currentSlide ? '#3d3430' : '#c4b8aa';
+            });
+        }
+        function nextTestimonial() { currentSlide = (currentSlide + 1) % totalSlides; updateSlider(); }
+        function prevTestimonial() { currentSlide = (currentSlide - 1 + totalSlides) % totalSlides; updateSlider(); }
+        function goToTestimonial(i) { currentSlide = i; updateSlider(); }
+        setInterval(nextTestimonial, 6000);
+
+        // ── Contact form via Formspree ──
+        async function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const note = document.getElementById('formNote');
+            const form = document.getElementById('contactForm');
+
+            btn.disabled = true;
+            btn.innerHTML = '<svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg> Sending...';
+
+            const data = new FormData(form);
+
+            try {
+                const res = await fetch('https://formspree.io/f/velajr463@gmail.com', {
+                    method: 'POST',
+                    body: data,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (res.ok) {
+                    form.classList.add('hidden');
+                    document.getElementById('formSuccess').classList.remove('hidden');
+                    lucide.createIcons();
+                } else {
+                    // Fallback: open mailto with prefilled content
+                    const name    = data.get('name');
+                    const email   = data.get('email');
+                    const service = data.get('service');
+                    const message = data.get('message');
+                    const subject = encodeURIComponent('Service Inquiry – Vela\'s Writing Agency');
+                    const body    = encodeURIComponent(
+                        `Name: ${name}\nEmail: ${email}\nService Needed: ${service}\n\nProject Details:\n${message}`
+                    );
+                    window.location.href = `mailto:velajr463@gmail.com?subject=${subject}&body=${body}`;
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Send Message';
+                    note.textContent = 'Your mail app opened as a backup. You can send from there.';
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                // Network error fallback: open mailto
+                const name    = data.get('name');
+                const email   = data.get('email');
+                const service = data.get('service');
+                const message = data.get('message');
+                const subject = encodeURIComponent('Service Inquiry – Vela\'s Writing Agency');
+                const body    = encodeURIComponent(
+                    `Name: ${name}\nEmail: ${email}\nService Needed: ${service}\n\nProject Details:\n${message}`
+                );
+                window.location.href = `mailto:velajr463@gmail.com?subject=${subject}&body=${body}`;
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Send Message';
+                lucide.createIcons();
+            }
+        }
+    </script>
+</body>
+</html>
